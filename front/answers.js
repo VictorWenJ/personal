@@ -212,23 +212,6 @@ const answers = {
   }
 };
 
-const practiceDrafts = {
-  E01: ['I joined TAL in July 2026 and work on an AI speaking practice product. My reason for exploring this opportunity now is [your actual reason]. I would like my next move to support my long-term career goals.', '我于 2026 年 7 月入职好未来，目前参与 AI 口语对练项目。现在考虑这个机会的原因是【真实原因】。我希望下一步与长期职业规划一致。'],
-  E02: ['After completing my English course in New Zealand, I returned to China because [your actual reason]. I later joined TAL and continued working on AI applications.', '在新西兰完成英语课程后，我因为【真实原因】回到中国。后来我入职好未来，继续做 AI 应用开发。'],
-  E03: ['Studying in New Zealand helped me improve my English. For my next role, Germany appeals to me because [specific reason linked to the role and your plans].', '在新西兰学习帮助我提升了英语。下一份工作考虑德国，是因为【与岗位和个人规划相关的具体原因】。'],
-  E04: ['I am looking for a role where I can take responsibility for backend services and work closely with the team. What interests me about this role is [detail from the job description].', '我希望负责后端服务，并与团队紧密协作。这个岗位吸引我的一点是【职位描述中的具体内容】。'],
-  E05: ['I do not currently hold a German work permit. I would like to clarify what documentation or support the company can provide and how the process would affect my start date.', '我目前没有德国工作许可，希望了解公司能提供哪些材料或支持，以及办理流程对到岗时间的影响。'],
-  E06: ['I have obtained a ZAB Statement of Comparability for my software engineering degree. I can provide the document if needed.', '我的软件工程学位已取得 ZAB 学历评估文件，如有需要我可以提供。'],
-  E07: ['My preference is [your actual preference]. I would look at the scope of the role, the responsibilities, and the opportunities to develop before deciding.', '我的真实意向是【填写你的接受范围】。做决定前，我会了解岗位范围、职责和发展机会。'],
-  E08: ['I am open to different cities in Germany. I would like to understand the office location and on-site expectations before confirming a relocation plan.', '我接受德国不同城市的机会。确认搬迁计划之前，我想先了解办公地点和到岗要求。'],
-  E09: ['I work well in a team that [your actual preference]. For example, [one concrete example from your experience].', '我更适应【真实偏好】的团队。例如，【一个你亲历的具体例子】。'],
-  E10: ['I work on the backend of an AI English speaking practice product at TAL. The system supports real-time voice conversations. My work involves coordinating the Java and Python services, integrating AI models, and handling fallback when a model is unavailable.', '我在好未来负责 AI 英语口语对练的后端工作。系统支持实时语音对话。我的工作涉及 Java 与 Python 服务协作、AI 模型接入，以及模型不可用时的降级处理。']
-};
-
-for (const [id, [en, zh]] of Object.entries(practiceDrafts)) {
-  answers[id] = { en, zh, draft: true, note: '练习稿。面试前确认措辞及个人情况，并补全括号内信息。' };
-}
-
 const routes = {
   Q01: [['提到陌陌工作经历', 'Q07', 'Q12'], ['提到新西兰英语学习', 'Q08', 'Q31'], ['提到好未来的 AI 项目', 'E10', 'Q06', 'E01'], ['提到赴德长期发展', 'Q03', 'Q10', 'Q33']],
   Q03: [['提到心仪的岗位或公司', 'Q04', 'Q05'], ['提到英语、德语或学历准备', 'Q31', 'Q32', 'E06'], ['提到为何选择德国而非新西兰', 'E02', 'E03'], ['提到搬迁和到岗计划', 'Q11', 'Q33', 'E05', 'E08']],

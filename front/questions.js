@@ -52,6 +52,15 @@ const bank = {
         {
           "en": "How would your former colleagues describe your working style?",
           "zh": "以前的同事会怎样评价你的工作方式？"
+        },
+        {
+          "id": "Q01-education",
+          "en": "Could you tell me about your educational background?",
+          "zh": "能介绍一下你的学历和专业背景吗？",
+          "answer": {
+            "en": "I graduated from the University of Science and Technology Liaoning in 2020 with a bachelor’s degree in software engineering. I also have a Statement of Comparability for my degree from Germany’s Central Office for Foreign Education (ZAB).",
+            "zh": "我于 2020 年毕业于辽宁科技大学，获得软件工程专业学士学位。我也已取得德国中央外国教育办公室（ZAB）出具的学历评估证明。"
+          }
         }
       ],
       "links": [

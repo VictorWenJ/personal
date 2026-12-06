@@ -54,7 +54,29 @@ summary { cursor: pointer; padding: 7px 3px; overflow-wrap: anywhere; }
   .shell { width: calc(100% - 24px); }
   header { padding-block: 24px; }
 }
-.question-content .model-answer { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; }
-.model-answer > summary { color: var(--green); font-weight: 700; }
+.model-answer { margin-block: 12px; background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 12px; }
+.question-text-row, .answer-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.question-text-row > div { min-width: 0; overflow-wrap: anywhere; }
+.question-text-row > div > p:first-child { margin-top: 7px; }
+.question-text-row > .edit-content { margin-top: 1px; }
+.answer-title-row { align-items: center; }
+.answer-title-row h4 { margin: 0; color: var(--green); }
+.edit-content { flex: none; padding: 4px 10px; }
 .route { border-left: 2px solid #75ad97; padding-left: 12px; margin-block: 10px; }
 .route > p { margin: 0 0 6px; font-weight: 650; }
+
+#editor { min-width: 0; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+#editor textarea { resize: vertical; }
+@media (min-width: 961px) {
+  .layout:has(#editor:not([hidden])) {
+    width: min(1560px, calc(100% - 40px));
+    grid-template-columns: clamp(170px, 17vw, 245px) minmax(0, 1fr) clamp(300px, 30vw, 480px);
+  }
+  #editor { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow: auto; }
+}
+@media (max-width: 960px) {
+  #editor { grid-column: 1 / -1; grid-row: 1; }
+}
+#editor label { display: grid; gap: 4px; margin-bottom: 10px; }
+#editor textarea { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
+#editor output { color: #774200; }
