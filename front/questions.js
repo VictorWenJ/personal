@@ -41,7 +41,7 @@ const bank = {
     {
       "id": "Q01",
       "theme": "01",
-      "topic": "自我介绍",
+      "topic": "Self-Introduction",
       "en": "Could you introduce yourself and tell me what brings you to this role?",
       "zh": "请介绍一下自己，并说明为什么申请这个岗位。",
       "follow": [
@@ -73,7 +73,7 @@ const bank = {
     {
       "id": "Q02",
       "theme": "01",
-      "topic": "职业履历",
+      "topic": "Career History",
       "en": "Walk me through the key decisions in your career so far.",
       "zh": "介绍一下你职业生涯中的主要选择。",
       "follow": [
@@ -96,7 +96,7 @@ const bank = {
     {
       "id": "Q05",
       "theme": "01",
-      "topic": "岗位匹配度",
+      "topic": "Role Fit",
       "en": "What makes you a strong fit for a senior backend or AI application engineering role?",
       "zh": "为什么你适合高级后端工程师或 AI 应用开发岗位？",
       "follow": [
@@ -118,7 +118,7 @@ const bank = {
     {
       "id": "Q06",
       "theme": "01",
-      "topic": "岗位匹配度",
+      "topic": "Role Fit",
       "en": "How do you position yourself between Java backend engineering and AI applications?",
       "zh": "你如何定位 Java 后端开发和 AI 应用开发这两个方向？",
       "follow": [
@@ -140,7 +140,7 @@ const bank = {
     {
       "id": "Q23",
       "theme": "01",
-      "topic": "职业优势",
+      "topic": "Professional Strengths",
       "en": "What is your greatest professional strength?",
       "zh": "你最大的职业优势是什么？",
       "follow": [
@@ -162,7 +162,7 @@ const bank = {
     {
       "id": "Q07",
       "theme": "02",
-      "topic": "离职原因",
+      "topic": "Reasons for Leaving",
       "en": "Why did you leave Momo in June 2025?",
       "zh": "为什么在 2025 年 6 月离开陌陌？",
       "follow": [
@@ -184,7 +184,7 @@ const bank = {
     {
       "id": "Q08",
       "theme": "02",
-      "topic": "海外学习经历",
+      "topic": "Study Abroad",
       "en": "Why did you decide to study English in New Zealand after leaving your job?",
       "zh": "为什么离职后选择去新西兰学习英语？",
       "follow": [
@@ -206,7 +206,7 @@ const bank = {
     {
       "id": "Q09",
       "theme": "02",
-      "topic": "职业过渡期",
+      "topic": "Career Transition",
       "en": "What have you been doing since your English course ended in November 2025?",
       "zh": "2025 年 11 月英语课程结束后，你一直在做什么？",
       "follow": [
@@ -224,12 +224,12 @@ const bank = {
         "Q06",
         "Q02"
       ],
-      "note": "准备时请按实际履历说明过渡期及随后入职好未来的经历。"
+      "note": "Use your actual career timeline to explain the transition and your subsequent start at TAL Education Group."
     },
     {
       "id": "Q03",
       "theme": "02",
-      "topic": "选择德国的原因",
+      "topic": "Why Germany",
       "en": "Why do you want to build your career in Germany?",
       "zh": "为什么希望在德国发展自己的职业生涯？",
       "follow": [
@@ -252,7 +252,7 @@ const bank = {
     {
       "id": "Q04",
       "theme": "02",
-      "topic": "公司与岗位动机",
+      "topic": "Company and Role Motivation",
       "en": "Why are you interested in our company and this particular position?",
       "zh": "为什么对我们公司及这个具体岗位感兴趣？",
       "follow": [
@@ -273,7 +273,7 @@ const bank = {
     {
       "id": "Q10",
       "theme": "02",
-      "topic": "职业规划",
+      "topic": "Career Plans",
       "en": "Where do you see yourself in three years?",
       "zh": "你希望三年后达到什么样的职业状态？",
       "follow": [
@@ -295,7 +295,7 @@ const bank = {
     {
       "id": "Q11",
       "theme": "02",
-      "topic": "跨国工作挑战",
+      "topic": "International Work Challenges",
       "en": "What challenges do you expect when moving to Germany, and how would you manage them?",
       "zh": "你预计去德国工作会遇到哪些挑战？如何应对？",
       "follow": [
@@ -318,7 +318,7 @@ const bank = {
     {
       "id": "Q12",
       "theme": "03",
-      "topic": "代表项目",
+      "topic": "Flagship Project",
       "en": "Tell me about a project you are especially proud of.",
       "zh": "介绍一个你特别自豪的项目。",
       "follow": [
@@ -341,7 +341,7 @@ const bank = {
     {
       "id": "Q13",
       "theme": "03",
-      "topic": "端到端责任",
+      "topic": "End-to-End Ownership",
       "en": "Tell me about a time you took ownership from start to finish.",
       "zh": "讲述一次你从头到尾负责项目交付的经历。",
       "follow": [
@@ -363,7 +363,7 @@ const bank = {
     {
       "id": "Q26",
       "theme": "03",
-      "topic": "主动性",
+      "topic": "Initiative",
       "en": "Tell me about a time you showed initiative without being asked.",
       "zh": "讲述一次没有别人要求，但你主动推动改善的经历。",
       "follow": [
@@ -385,7 +385,7 @@ const bank = {
     {
       "id": "Q27",
       "theme": "03",
-      "topic": "学习能力",
+      "topic": "Learning Ability",
       "en": "How do you learn a new technology when your team needs it?",
       "zh": "当团队需要使用一项新技术时，你怎样学习？",
       "follow": [
@@ -407,7 +407,7 @@ const bank = {
     {
       "id": "Q28",
       "theme": "03",
-      "topic": "工程取舍",
+      "topic": "Engineering Trade-offs",
       "en": "How do you balance speed, quality, and business needs?",
       "zh": "你如何平衡开发速度、工程质量和业务需求？",
       "follow": [
@@ -429,7 +429,7 @@ const bank = {
     {
       "id": "Q29",
       "theme": "03",
-      "topic": "个人贡献",
+      "topic": "Individual Contribution",
       "en": "How do you distinguish your own contribution from the team's success?",
       "zh": "你怎样区分个人贡献与团队整体成果？",
       "follow": [
@@ -447,12 +447,12 @@ const bank = {
         "Q13",
         "Q28"
       ],
-      "note": "35% 为原手册追问中的未确认数字。练习时请使用已核实的指标及统计口径。"
+      "note": "The handbook follow-up cites an unverified 35% figure. Practice with verified metrics and explain how they were measured."
     },
     {
       "id": "Q14",
       "theme": "04",
-      "topic": "跨职能协作",
+      "topic": "Cross-Functional Collaboration",
       "en": "Describe a time you worked successfully with people from different functions.",
       "zh": "描述一次成功的跨职能团队协作经历。",
       "follow": [
@@ -474,7 +474,7 @@ const bank = {
     {
       "id": "Q15",
       "theme": "04",
-      "topic": "冲突与分歧处理",
+      "topic": "Conflict and Disagreement",
       "en": "Tell me about a disagreement with a colleague. How did you resolve it?",
       "zh": "讲述一次你与同事产生分歧，并解决问题的经历。",
       "follow": [
@@ -496,7 +496,7 @@ const bank = {
     {
       "id": "Q16",
       "theme": "04",
-      "topic": "非技术沟通",
+      "topic": "Communicating with Nontechnical Audiences",
       "en": "Tell me about a time you explained a complex issue to a non-technical colleague.",
       "zh": "讲述一次你向非技术同事解释复杂问题的经历。",
       "follow": [
@@ -518,7 +518,7 @@ const bank = {
     {
       "id": "Q17",
       "theme": "04",
-      "topic": "业务方与优先级管理",
+      "topic": "Stakeholders and Priorities",
       "en": "What would you do if a stakeholder disagreed with your priorities?",
       "zh": "如果业务方不同意你的工作优先级，你会怎么办？",
       "follow": [
@@ -540,7 +540,7 @@ const bank = {
     {
       "id": "Q18",
       "theme": "04",
-      "topic": "建立团队信任",
+      "topic": "Building Team Trust",
       "en": "How do you build trust with a new team?",
       "zh": "你如何在新团队中建立信任？",
       "follow": [
@@ -562,7 +562,7 @@ const bank = {
     {
       "id": "Q25",
       "theme": "04",
-      "topic": "指导与帮助同事",
+      "topic": "Mentoring and Supporting Colleagues",
       "en": "Tell me about a time you helped a junior colleague.",
       "zh": "讲述一次你帮助初级工程师或新同事的经历。",
       "follow": [
@@ -584,7 +584,7 @@ const bank = {
     {
       "id": "Q30",
       "theme": "04",
-      "topic": "跨文化沟通",
+      "topic": "Cross-Cultural Communication",
       "en": "How would you work with colleagues who communicate differently from you?",
       "zh": "你如何与沟通风格不同的同事合作？",
       "follow": [
@@ -607,7 +607,7 @@ const bank = {
     {
       "id": "Q19",
       "theme": "05",
-      "topic": "交付压力",
+      "topic": "Delivery Pressure",
       "en": "Describe a time you faced a difficult deadline.",
       "zh": "讲述一次面对紧迫交付期限的经历。",
       "follow": [
@@ -629,7 +629,7 @@ const bank = {
     {
       "id": "Q20",
       "theme": "05",
-      "topic": "生产环境故障",
+      "topic": "Production Incidents",
       "en": "Tell me about a production issue you handled. How did you behave under pressure?",
       "zh": "讲述一次你处理生产环境问题的经历，你在压力下如何应对？",
       "follow": [
@@ -651,7 +651,7 @@ const bank = {
     {
       "id": "Q21",
       "theme": "05",
-      "topic": "个人失误与反思",
+      "topic": "Personal Mistakes and Reflection",
       "en": "Tell me about a mistake you made and what you learned.",
       "zh": "讲述一次你犯过的错误，以及从中学到了什么。",
       "follow": [
@@ -673,7 +673,7 @@ const bank = {
     {
       "id": "Q22",
       "theme": "05",
-      "topic": "接受反馈",
+      "topic": "Receiving Feedback",
       "en": "How do you respond when someone gives you critical feedback?",
       "zh": "当别人对你提出批评时，你如何应对？",
       "follow": [
@@ -695,7 +695,7 @@ const bank = {
     {
       "id": "Q24",
       "theme": "05",
-      "topic": "弱点与持续改进",
+      "topic": "Weaknesses and Continuous Improvement",
       "en": "What is one weakness you are actively improving?",
       "zh": "你目前正在改善的一项弱点是什么？",
       "follow": [
@@ -717,7 +717,7 @@ const bank = {
     {
       "id": "Q31",
       "theme": "06",
-      "topic": "英语能力",
+      "topic": "English Proficiency",
       "en": "How confident are you communicating in English at work?",
       "zh": "你对在工作中使用英语沟通有多大信心？",
       "follow": [
@@ -739,7 +739,7 @@ const bank = {
     {
       "id": "Q32",
       "theme": "06",
-      "topic": "德语能力",
+      "topic": "German Proficiency",
       "en": "Are you learning German, and what language would you use on the job?",
       "zh": "你是否正在学习德语？工作中会使用什么语言？",
       "follow": [
@@ -761,7 +761,7 @@ const bank = {
     {
       "id": "Q33",
       "theme": "06",
-      "topic": "薪资、到岗及搬迁",
+      "topic": "Salary, Availability, and Relocation",
       "en": "What are your salary expectations, notice period, and relocation status?",
       "zh": "你的期望薪资、离职通知期以及搬迁安排是什么？",
       "follow": [
@@ -783,7 +783,7 @@ const bank = {
     {
       "id": "Q34",
       "theme": "07",
-      "topic": "向企业提问",
+      "topic": "Questions for the Employer",
       "en": "What questions would you like to ask us?",
       "zh": "你有什么问题想问我们？",
       "follow": [
@@ -805,7 +805,7 @@ const bank = {
     {
       "id": "Q35",
       "theme": "07",
-      "topic": "最终陈述",
+      "topic": "Closing Statement",
       "en": "Is there anything else you would like us to know before we finish?",
       "zh": "在结束面试之前，还有什么希望我们了解的吗？",
       "follow": [
@@ -828,7 +828,7 @@ const bank = {
     {
       "id": "E01",
       "theme": "02",
-      "topic": "在职求职",
+      "topic": "Job Search While Employed",
       "en": "Why are you looking for a new job so soon after joining TAL?",
       "zh": "为什么刚入职好未来不久就寻找新工作？",
       "links": [
@@ -841,7 +841,7 @@ const bank = {
     {
       "id": "E02",
       "theme": "02",
-      "topic": "海外学习经历",
+      "topic": "Study Abroad",
       "en": "Why did you return to China after studying in New Zealand?",
       "zh": "为什么新西兰学习结束后回国？",
       "links": [
@@ -853,7 +853,7 @@ const bank = {
     {
       "id": "E03",
       "theme": "02",
-      "topic": "选择德国的原因",
+      "topic": "Why Germany",
       "en": "Why Germany rather than New Zealand or another country?",
       "zh": "为什么选择德国而不是其他国家？",
       "links": [
@@ -865,7 +865,7 @@ const bank = {
     {
       "id": "E04",
       "theme": "01",
-      "topic": "岗位匹配度",
+      "topic": "Role Fit",
       "en": "What are you looking for in your next employer?",
       "zh": "你对下一家雇主有什么期望？",
       "links": [
@@ -877,7 +877,7 @@ const bank = {
     {
       "id": "E05",
       "theme": "06",
-      "topic": "签证支持",
+      "topic": "Visa Support",
       "en": "Do you require visa or work permit support?",
       "zh": "是否需要工作签证方面的支持？",
       "links": [
@@ -889,7 +889,7 @@ const bank = {
     {
       "id": "E06",
       "theme": "06",
-      "topic": "学历认证",
+      "topic": "Degree Recognition",
       "en": "Have you had your degree recognized in Germany?",
       "zh": "是否已经完成德国学历认证？",
       "links": [
@@ -901,7 +901,7 @@ const bank = {
     {
       "id": "E07",
       "theme": "01",
-      "topic": "职业定位",
+      "topic": "Professional Focus",
       "en": "Are you open to a mid-level engineering position?",
       "zh": "是否接受中级工程师岗位？",
       "links": [
@@ -913,7 +913,7 @@ const bank = {
     {
       "id": "E08",
       "theme": "06",
-      "topic": "搬迁安排",
+      "topic": "Relocation Plans",
       "en": "Are you flexible about the location of the job?",
       "zh": "是否接受不同工作城市？",
       "links": [
@@ -925,7 +925,7 @@ const bank = {
     {
       "id": "E09",
       "theme": "04",
-      "topic": "团队文化",
+      "topic": "Team Culture",
       "en": "What is your preferred working environment?",
       "zh": "你喜欢怎样的工作环境？",
       "links": [
@@ -937,7 +937,7 @@ const bank = {
     {
       "id": "E10",
       "theme": "03",
-      "topic": "当前项目",
+      "topic": "Current Project",
       "en": "Could you briefly describe your current project at TAL?",
       "zh": "简单介绍你目前在好未来负责的项目。",
       "links": [
@@ -950,8 +950,8 @@ const bank = {
   ],
   "cases": [
     {
-      "name": "黑库",
-      "summary": "独立负责后端重构，推进模块化、配置化与向量检索。",
+      "name": "Content Blocklist",
+      "summary": "Sole backend owner for a refactor covering modular design, configuration, and vector search.",
       "ids": [
         "Q12",
         "Q13",
@@ -962,8 +962,8 @@ const bank = {
       ]
     },
     {
-      "name": "AI 口语对练",
-      "summary": "实时语音、Agent 编排、Java/Python 服务协作与多模型降级。",
+      "name": "AI Speaking Practice",
+      "summary": "Real-time voice, agent orchestration, Java and Python service integration, and model fallback.",
       "ids": [
         "Q05",
         "Q06",
@@ -975,8 +975,8 @@ const bank = {
       ]
     },
     {
-      "name": "Loratar AI 写真",
-      "summary": "独立开发后端，涵盖异步队列、任务生命周期和失败重试。",
+      "name": "Loratar AI Portraits",
+      "summary": "Sole backend developer for asynchronous queues, task lifecycle, and retries.",
       "ids": [
         "Q12",
         "Q13",
@@ -986,8 +986,8 @@ const bank = {
       ]
     },
     {
-      "name": "生态网关",
-      "summary": "大规模内容安全业务、统一配置管理、跨团队协作及生产维护。",
+      "name": "Ecosystem Gateway",
+      "summary": "Large-scale content safety, centralized configuration, cross-team collaboration, and production support.",
       "ids": [
         "Q14",
         "Q16",

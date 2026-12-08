@@ -1,131 +1,131 @@
 // 依据 docs/ 中的中英文详细个人经历。人数、职责及指标均保留其原有口径。
 const personalCases = [
-  ['AI 口语对练', '好未来 · 2026 年 7 月起。试点阶段。本人主要开发 WebFlux 实时语音和 Agent 服务，以及 FastAPI 练习数据和评测服务。前端与内容管理由同事负责。可追问会话注册、翻译降级、单句评分与反馈报告。'],
-  ['黑库', '陌陌 · 唯一后端工程师。拆分素材库、向量检索注册和黑库服务配置，负责方案到上线。监控观察到约 50 → 300 QPS，期间接入了更多业务线。该数字是请求流量变化。'],
-  ['Loratar AI 写真', '陌陌 · 唯一后端工程师。Redis 队列、消费速率控制、任务状态和失败重试。图像模型由模型工程师提供。'],
-  ['生态网关', '陌陌 · 主要负责 ciasp 数据及配置管理，参与上线维护。约 7,000 QPS 是全平台平均处理量。dispatcher、dmc 和标注平台分别由同事负责。'],
-  ['多业务智能客服', '陌陌 · 负责客服数据及流程配置管理后端，参与配置版本和审批。执行引擎由同事开发。', ['Q12','Q14','Q16','Q26','Q30']],
-  ['空铁联运', '去哪儿 · 参与接口及业务迭代、异常数据排查和跨系统联调。', ['Q02','Q12','Q14','Q20']],
-  ['企业人力资源管理系统', '东方金信 · 参与考勤、报销、项目审批的后端实现及测试。', ['Q02','Q12','Q13']],
-  ['大麦电视盒子后台', '家视天下 · 全栈实习，参与后台页面、业务接口、测试和维护。', ['Q02','Q10','Q25']],
-  ['个人 Java Agent Runtime', '职业过渡期个人项目，探索 Provider、Prompt、Context、Memory、Tool 模块和工具调用。', ['Q06','Q09','Q24','Q27']]
+  ['AI Speaking Practice', 'TAL Education Group · Since July 2026. Pilot stage. I primarily develop WebFlux real-time voice and agent services and FastAPI practice data and assessment services. Colleagues own the frontend and content management. Follow-ups include session registration, translation fallback, sentence scoring, and feedback reports.'],
+  ['Content Blocklist', 'Momo · Sole backend engineer. I separated the asset library, vector search registration, and service configuration, and owned the work from design through launch. Observed request traffic rose from about 50 to 300 QPS as additional business lines joined.'],
+  ['Loratar AI Portraits', 'Momo · Sole backend engineer. I built Redis queues, consumer rate controls, task state tracking, and retries. Model engineers supplied the image model.'],
+  ['Ecosystem Gateway', 'Momo · I primarily owned ciasp data and configuration management and helped with rollout and production support. The platform averaged about 7,000 QPS. Colleagues owned dispatcher, dmc, and the annotation platform.'],
+  ['Multi-Business Customer Service', 'Momo · I owned the backend for customer service data and workflow configuration and contributed to configuration versioning and approval. A colleague built the execution engine.', ['Q12','Q14','Q16','Q26','Q30']],
+  ['Air–Rail Connections', 'Qunar · I contributed to API and business workflow updates, investigated data anomalies, and helped integrate systems.', ['Q02','Q12','Q14','Q20']],
+  ['Enterprise HR Management System', 'Oriental JinXin · I contributed to backend implementation and testing for attendance, expense reimbursement, and project approvals.', ['Q02','Q12','Q13']],
+  ['Damai TV Box Admin Console', 'Jiashitianxia · As a full-stack intern, I helped build admin pages and business APIs and contributed to testing and maintenance.', ['Q02','Q10','Q25']],
+  ['Personal Java Agent Runtime', 'A personal project during my career transition exploring Provider, Prompt, Context, Memory, and Tool modules and tool calling.', ['Q06','Q09','Q24','Q27']]
 ];
 const personalRoutes = {
   "Q02": [
     [
-      "提到从早期系统交付转向业务后端",
+      "Mentioning your move from early systems delivery to backend product development",
       "Q12",
       "Q23"
     ]
   ],
   "Q04": [
     [
-      "提到岗位的技术职责与成长机会",
+      "Mentioning technical responsibilities and growth opportunities",
       "Q05",
       "Q10"
     ]
   ],
   "Q05": [
     [
-      "提到实时语音和模型降级",
+      "Mentioning real-time voice and model fallback",
       "E10",
       "Q27"
     ]
   ],
   "Q06": [
     [
-      "提到自研 Agent Runtime",
+      "Mentioning your own Agent Runtime",
       "Q09",
       "Q27"
     ]
   ],
   "Q10": [
     [
-      "提到希望承担更完整的交付职责",
+      "Mentioning a desire for broader delivery ownership",
       "Q13",
       "Q26"
     ]
   ],
   "Q11": [
     [
-      "提到工作语言或搬迁",
+      "Mentioning the working language or relocation",
       "Q32",
       "Q33"
     ]
   ],
   "Q15": [
     [
-      "提到分歧源于交付优先级",
+      "Mentioning a disagreement over delivery priorities",
       "Q17",
       "Q19"
     ]
   ],
   "Q16": [
     [
-      "提到向产品解释风险或故障",
+      "Mentioning how you explained risks or incidents to product stakeholders",
       "Q14",
       "Q20"
     ]
   ],
   "Q17": [
     [
-      "提到同事未能按时交付",
+      "Mentioning a colleague missing a deadline",
       "Q14",
       "Q19"
     ]
   ],
   "Q18": [
     [
-      "提到通过评审和带教建立信任",
+      "Mentioning how reviews and mentoring helped build trust",
       "Q22",
       "Q25"
     ]
   ],
   "Q19": [
     [
-      "提到压缩范围或延后功能",
+      "Mentioning reduced scope or postponed features",
       "Q13",
       "Q28"
     ]
   ],
   "Q21": [
     [
-      "提到复盘后改变了流程",
+      "Mentioning a process change after a retrospective",
       "Q22",
       "Q26"
     ]
   ],
   "Q22": [
     [
-      "提到反馈促使自己改变做法",
+      "Mentioning how feedback changed your approach",
       "Q21",
       "Q24"
     ]
   ],
   "Q23": [
     [
-      "提到能独立负责项目落地",
+      "Mentioning independent ownership of a project through launch",
       "Q12",
       "Q13"
     ]
   ],
   "Q24": [
     [
-      "提到英语限制技术沟通",
+      "Mentioning English as a constraint in technical communication",
       "Q31",
       "Q32"
     ]
   ],
   "Q25": [
     [
-      "提到用评审或联调帮助新人",
+      "Mentioning how reviews or integration testing helped a new colleague",
       "Q14",
       "Q18"
     ]
   ],
   "Q26": [
     [
-      "提到主动发起黑库重构",
+      "Mentioning initiating the Content Blocklist refactor",
       "Q12",
       "Q28",
       "Q29"
@@ -133,7 +133,7 @@ const personalRoutes = {
   ],
   "Q27": [
     [
-      "提到模型服务异常时的工程处理",
+      "Mentioning how you handled a model-service failure",
       "E10",
       "Q20",
       "Q28"
@@ -141,112 +141,112 @@ const personalRoutes = {
   ],
   "Q28": [
     [
-      "提到队列和重试以保护下游",
+      "Mentioning queues and retries to protect downstream services",
       "Q12",
       "Q29"
     ]
   ],
   "Q29": [
     [
-      "提到指标、监控和团队贡献",
+      "Mentioning metrics, monitoring, and team contributions",
       "Q12",
       "Q23"
     ]
   ],
   "Q30": [
     [
-      "提到跨文化沟通和澄清预期",
+      "Mentioning cross-cultural communication and clarifying expectations",
       "Q16",
       "Q31"
     ]
   ],
   "Q31": [
     [
-      "提到用英语概括最近项目",
+      "Summarizing a recent project in English",
       "E10",
       "Q32"
     ]
   ],
   "Q32": [
     [
-      "提到岗位工作语言与日常德语",
+      "Mentioning the role's working language and German for daily life",
       "Q11",
       "Q31"
     ]
   ],
   "Q34": [
     [
-      "提到想了解团队和交付流程",
+      "Mentioning an interest in the team and delivery process",
       "Q04",
       "Q18"
     ]
   ],
   "Q35": [
     [
-      "提到当前岗位与下一步发展",
+      "Mentioning your current role and next career step",
       "E10",
       "Q10"
     ]
   ],
   "E01": [
     [
-      "提到当前工作和换岗原因",
+      "Mentioning your current work and reasons for changing roles",
       "E10",
       "E04"
     ]
   ],
   "E02": [
     [
-      "提到课程结束后的职业过渡",
+      "Mentioning the career transition after finishing your course",
       "Q08",
       "Q09"
     ]
   ],
   "E03": [
     [
-      "提到长期职业发展目标",
+      "Mentioning long-term career goals",
       "Q03",
       "Q10"
     ]
   ],
   "E04": [
     [
-      "提到想承担的后端职责",
+      "Mentioning the backend responsibilities you want to own",
       "Q05",
       "Q06"
     ]
   ],
   "E05": [
     [
-      "提到许可流程和可到岗时间",
+      "Mentioning work permit steps and your availability",
       "Q33",
       "E06"
     ]
   ],
   "E06": [
     [
-      "提到可提供学历材料",
+      "Mentioning degree documents you can provide",
       "E05",
       "Q33"
     ]
   ],
   "E07": [
     [
-      "提到职级取决于职责范围",
+      "Mentioning how seniority depends on the scope of responsibility",
       "Q05",
       "Q06"
     ]
   ],
   "E08": [
     [
-      "提到办公地点或到岗要求",
+      "Mentioning office location or start-date requirements",
       "Q11",
       "Q33"
     ]
   ],
   "E09": [
     [
-      "提到偏好的团队沟通方式",
+      "Mentioning how you prefer teams to communicate",
       "Q18",
       "Q30"
     ]

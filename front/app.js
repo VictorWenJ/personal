@@ -54,7 +54,9 @@ function links(ids) {
 function bilingual(parent, question) {
   const english = node('p', question.en, 'english');
   english.lang = 'en';
-  parent.append(english, node('p', question.zh));
+  const translation = node('p', question.zh);
+  translation.lang = 'zh-CN';
+  parent.append(english, translation);
 }
 
 const depthByQuestion = {
@@ -66,17 +68,14 @@ const depthByQuestion = {
   Q19: [3, 4], Q20: [5, 3], Q21: [4, 5], Q22: [2, 2], Q24: [2, 3],
   Q31: [3, 3], Q32: [2, 3], Q33: [2, 2], Q34: [2, 2], Q35: [2, 2]
 };
-const depthLabel = { 2: '原因与细节', 3: '行为与过程', 4: '结果与证据', 5: '反思与迁移' };
+const depthLabel = { 2: 'Reasons and Details', 3: 'Actions and Process', 4: 'Results and Evidence', 5: 'Reflection and Lessons Learned' };
 
 function editButton(question, key, version, label) {
-  const button = node('button', '编辑', 'edit-content');
+  const button = node('button', 'Edit', 'edit-content');
   button.setAttribute('aria-controls', 'editor');
-  button.setAttribute('aria-label', '编辑 ' + question.id + ' ' + label);
+  button.setAttribute('aria-label', 'Edit ' + question.id + ' ' + label);
   button.dataset.edit = key;
-  button.onclick = () => {
-    if (editable) openEditor(question, key, version, label, button);
-    else location.assign('http://127.0.0.1:8765/#edit/' + question.id + '/' + key);
-  };
+  button.onclick = () => openEditor(question, key, version, label, button);
   return button;
 }
 
@@ -91,40 +90,40 @@ function answerBlock(question, title, version, key) {
 }
 
 function questionBranch(question, searching) {
-  const detail = branch(question.id + ' · ' + question.zh, searching);
+  const detail = branch(question.id + ' · ' + question.en, searching);
   detail.id = question.id;
   detail.className = 'question';
   const content = node('div', '', 'question-content');
-  content.append(node('span', question.id.startsWith('E') ? '补充问题' : 'L1 · 入口问题', 'label'));
+  content.append(node('span', question.id.startsWith('E') ? 'Supplemental Question' : 'L1 · Opening Question', 'label'));
   const questionRow = node('div', '', 'question-text-row');
   const questionText = node('div');
   bilingual(questionText, question);
   questionRow.append(questionText);
-  questionRow.append(editButton(question, 'question', question, '题目'));
+  questionRow.append(editButton(question, 'question', question, 'Question'));
   content.append(questionRow);
 
   const handbook = answers[question.id];
   const practice = question.practiceAnswer ?? {};
-  content.append(answerBlock(question, '我的练习答案', practice, 'practice'));
+  content.append(answerBlock(question, 'My Practice Answer', practice, 'practice'));
   if (handbook?.zh || handbook?.en) {
-    content.append(answerBlock(question, '手册示范答案', handbook));
+    content.append(answerBlock(question, 'Handbook Sample Answer', handbook));
   }
   const intent = practice.intent ?? handbook?.intent;
   const note = practice.note ?? handbook?.note;
-  if (intent) content.append(node('h4', 'HR 判断意图'), node('p', intent));
+  if (intent) content.append(node('h4', 'What the Interviewer Is Assessing'), node('p', intent));
   if (note) content.append(node('p', note, 'warning-note'));
   if (question.note) content.append(node('p', question.note, 'warning-note'));
-  if (question.follow.length) content.append(node('h4', '追问题'));
+  if (question.follow.length) content.append(node('h4', 'Follow-up Questions'));
   question.follow.forEach((follow, index) => {
     const depth = depthByQuestion[question.id]?.[index] ?? 2;
-    const step = branch('追问 ' + (index + 1) + ' · L' + depth + ' ' + depthLabel[depth], searching);
+    const step = branch('Follow-up ' + (index + 1) + ' · L' + depth + ' ' + depthLabel[depth], searching);
     if (question.id === 'Q29' && index === 0) {
-      step.firstElementChild.append(node('span', '35% 未确认', 'warning'));
+      step.firstElementChild.append(node('span', '35% unverified', 'warning'));
     }
     bilingual(step, follow);
     if (follow.answer) {
       const answer = node('div', '', 'model-answer');
-      answer.append(node('h4', '参考回答'));
+      answer.append(node('h4', 'Sample Answer'));
       bilingual(answer, follow.answer);
       step.append(answer);
     }
@@ -133,7 +132,7 @@ function questionBranch(question, searching) {
   const questionRoutes = routes[question.id] ?? [];
   if (questionRoutes.length) {
     const paths = node('section', '', 'routes');
-    paths.append(node('h4', '你说了什么，可能引出哪一问'));
+    paths.append(node('h4', 'What May Prompt a Follow-up'));
     for (const [trigger, ...ids] of questionRoutes) {
       const path = node('div', '', 'route');
       path.append(node('p', trigger), links(ids));
@@ -142,10 +141,10 @@ function questionBranch(question, searching) {
     content.append(paths);
   }
   const related = [...new Set([...question.links, ...qs.filter(other => other.links.includes(question.id)).map(other => other.id)])];
-  if (related.length) content.append(node('h4', '相关问题'), links(related));
+  if (related.length) content.append(node('h4', 'Related Questions'), links(related));
   const projects = cases.filter(project => project.ids.includes(question.id));
   for (const project of projects) {
-    const projectBranch = branch(project.name + ' · 跨题练习');
+    const projectBranch = branch(project.name + ' · Related Practice');
     projectBranch.append(node('p', project.summary), links(project.ids.filter(id => id !== question.id)));
     content.append(projectBranch);
   }
@@ -163,7 +162,8 @@ function render() {
     return query ? query.split(/\s+/).every(term => words.includes(term))
       : activeTheme === 'all' || activeTheme === question.theme;
   });
-  status.textContent = query ? '全题库搜索 · 找到 ' + results.length + ' 题' : '当前显示 ' + results.length + ' 题';
+  status.textContent = query ? 'Search results · ' + results.length + ' questions' : 'Showing ' + results.length + ' questions';
+  if (!savesToProject) status.textContent += ' · Edits are saved in this browser';
   for (const button of nav.children) {
     button.setAttribute('aria-pressed', String(!query && button.dataset.theme === activeTheme));
   }
@@ -171,11 +171,11 @@ function render() {
   for (const theme of themes) {
     const questions = results.filter(question => question.theme === theme.id);
     if (!questions.length) continue;
-    const group = branch(theme.zh + ' · ' + questions.length + ' 题', true);
+    const group = branch(theme.en + ' · ' + questions.length + ' questions', true);
     group.className = 'theme';
     const list = node('div', '', 'branches');
-    const translation = node('p', theme.en, 'theme-en');
-    translation.lang = 'en';
+    const translation = node('p', theme.zh, 'theme-en');
+    translation.lang = 'zh-CN';
     list.append(translation);
     for (const topic of new Set(questions.map(question => question.topic))) {
       const topicBranch = branch(topic, true);
@@ -188,11 +188,11 @@ function render() {
     group.append(list);
     tree.append(group);
   }
-  if (!results.length) tree.append(node('p', '没有匹配的问题。试试题号或更短的关键词。', 'empty'));
+  if (!results.length) tree.append(node('p', 'No matching questions. Try a question ID or a shorter keyword.', 'empty'));
 }
 
-for (const theme of [{ id: 'all', zh: '全部主题' }, ...themes]) {
-  const button = node('button', theme.zh);
+for (const theme of [{ id: 'all', en: 'All Themes' }, ...themes]) {
+  const button = node('button', theme.en);
   button.dataset.theme = theme.id;
   button.onclick = () => {
     activeTheme = theme.id;
@@ -213,34 +213,52 @@ document.querySelector('#expand').onclick = () => {
 document.querySelector('#collapse').onclick = () => {
   for (const detail of tree.querySelectorAll('details')) detail.open = false;
 };
+async function loadEdits(url) {
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error('Could not load saved edits');
+  applyEdits(await response.json());
+}
+
+function applyEdits(edits) {
+  for (const [id, edit] of Object.entries(edits)) {
+    if (byId.has(id)) applyEdit(byId.get(id), edit);
+  }
+}
+
 async function start() {
   if (['http:', 'https:'].includes(location.protocol)) {
     try {
-      const response = await fetch('/api/edits');
-      if (!response.ok) throw new Error('读取失败');
-      for (const [id, edit] of Object.entries(await response.json())) {
-        if (byId.has(id)) applyEdit(byId.get(id), edit);
-      }
-      initEditor();
-      editable = true;
+      await loadEdits('/api/edits');
+      savesToProject = true;
     } catch (error) {
-      render();
-      status.textContent += ' · 当前为预览，点击「编辑」会打开本地练习页面';
-      return;
+      try {
+        await loadEdits('../knowledge/edits.json');
+      } catch (previewError) {
+        console.warn('Could not load practice edits', error, previewError);
+      }
     }
   }
-  render();
-  if (!editable) {
-    status.textContent += ' · 当前为预览，点击「编辑」会打开本地练习页面';
-    return;
+
+  if (!savesToProject) {
+    save.textContent = 'Save in this browser';
+    try {
+      applyEdits(JSON.parse(localStorage.getItem(browserEditsKey) ?? '{}'));
+    } catch (error) {
+      console.warn('Could not load browser edits', error);
+    }
   }
+  initEditor();
+  render();
   const editLink = location.hash.match(/^#edit\/([QE]\d{2})\/(question|answer|practice)$/);
   if (editLink && byId.has(editLink[1])) {
     const [, id, key] = editLink;
-    history.replaceState(null, '', location.pathname + location.search);
+    history.replaceState(null, '', '#' + id);
     jump(id);
     const question = document.getElementById(id);
     (question.querySelector('[data-edit="' + key + '"]') ?? question.querySelector('[data-edit="practice"]'))?.click();
+  } else {
+    const id = location.hash.slice(1);
+    if (byId.has(id)) jump(id);
   }
 }
 start();

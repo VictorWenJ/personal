@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>德国 IT HR 面试知识树</title>
+<title>IT HR Interview Practice for Germany</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="questions.js"></script>
 <script defer src="answers.js"></script>
@@ -12,26 +12,26 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><div class="shell"><span class="eyebrow">INTERVIEW PRACTICE</span><h1>德国 IT HR 面试知识树</h1><p>7 个主题 · 35 道原题 · 71 道追问 · 10 道补充题</p></div></header>
+<header><div class="shell"><span class="eyebrow">INTERVIEW PRACTICE</span><h1>IT HR Interview Practice for Germany</h1><p>7 themes · 35 core questions · 71 follow-ups · 10 supplemental questions</p></div></header>
 <main class="shell layout">
 <aside>
-<nav aria-label="切换面试主题"><h2>主题导航</h2><div id="themes"></div></nav>
-<section class="cases"><h2>项目案例库</h2><div id="cases"></div></section>
+<nav aria-label="Filter by interview theme"><h2>Interview Themes</h2><div id="themes"></div></nav>
+<section class="cases"><h2>Project Examples</h2><div id="cases"></div></section>
 </aside>
-<section aria-label="面试题目">
+<section aria-label="Interview Questions">
 <div class="toolbar">
-<input id="search" type="search" aria-label="搜索全部题目" placeholder="搜索题号、中文、英文或追问">
-<div><button id="expand">全部展开</button> <button id="collapse">全部折叠</button></div>
+<input id="search" type="search" aria-label="Search all questions" placeholder="Search by question ID or keyword">
+<div><button id="expand">Expand all</button> <button id="collapse">Collapse all</button></div>
 </div>
 <p class="status" id="status" aria-live="polite"></p>
 <div id="tree"></div>
 </section>
 <section id="editor" aria-labelledby="editor-title" hidden>
-<h2 id="editor-title" tabindex="-1">编辑题目</h2>
+<h2 id="editor-title" tabindex="-1">Edit Question</h2>
 <form>
-<label>中文<textarea name="zh" rows="5" required></textarea></label>
-<label>英文<textarea name="en" rows="5" required></textarea></label>
-<p><output aria-live="polite"></output></p><button type="submit">保存到项目</button> <button type="button">取消</button>
+<label>Chinese translation<textarea name="zh" rows="5" required></textarea></label>
+<label>English<textarea name="en" rows="5" required></textarea></label>
+<p><output aria-live="polite"></output></p><button type="submit">Save to project</button> <button type="button">Cancel</button>
 </form>
 </section>
 </main>

@@ -6,6 +6,7 @@ const directory = path.join(__dirname, 'knowledge');
 const saved = path.join(directory, 'edits.json');
 const port = Number(process.env.PERSONAL_PORT || 8765);
 const origin = 'http://127.0.0.1:' + port;
+const localHosts = new Set(['127.0.0.1:' + port, 'localhost:' + port]);
 const assets = new Map([
   ['/', ['front/index.html', 'text/html']],
   ['/style.css', ['front/style.css', 'text/css']],
@@ -41,7 +42,8 @@ const app = http.createServer(async (request, response) => {
       return reply(200, data);
     }
     if (request.url === '/api/edits' && request.method === 'PUT') {
-      if (request.headers.origin !== origin) return reply(403, '{}');
+      const host = request.headers.host;
+      if (!localHosts.has(host) || request.headers.origin !== 'http://' + host) return reply(403, '{}');
       let body = '';
       request.setEncoding('utf8');
       for await (const chunk of request) {

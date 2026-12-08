@@ -1,4 +1,5 @@
-let editable = false;
+let savesToProject = false;
+const browserEditsKey = 'personal.interview-practice.edits';
 const editPanel = document.querySelector('#editor');
 const editForm = editPanel.querySelector('form');
 const editTitle = editPanel.querySelector('h2');
@@ -30,7 +31,7 @@ function openEditor(question, key, version, label, trigger) {
   if (save.disabled) return;
   if (editing?.question !== question || editing.key !== key) {
     editing = { question, key };
-    editTitle.textContent = '编辑 ' + question.id + ' · ' + label;
+    editTitle.textContent = 'Edit ' + question.id + ' · ' + label;
     for (const language of ['zh', 'en']) editForm.elements[language].value = version[language] ?? '';
     editForm.querySelector('output').textContent = '';
   }
@@ -52,21 +53,29 @@ function initEditor() {
     event.preventDefault();
     const message = editForm.querySelector('output');
     const { question, key } = editing;
-    const field = name => fields[name].value.trim();
+    const field = name => fields[name].value;
     try {
       const text = { zh: field('zh'), en: field('en') };
       const edit = key === 'question' ? text : { [key]: text };
       save.disabled = true;
       cancel.disabled = true;
-      const response = await fetch('/api/edits', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: question.id, edit }) });
-      if (!response.ok) throw new Error('写入失败，编辑内容仍保留在面板中。');
+      if (savesToProject) {
+        const response = await fetch('/api/edits', { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: question.id, edit }) });
+        if (!response.ok) throw new Error('Could not save to the project.');
+      } else {
+        const edits = JSON.parse(localStorage.getItem(browserEditsKey) ?? '{}');
+        edits[question.id] = { ...edits[question.id], ...edit };
+        localStorage.setItem(browserEditsKey, JSON.stringify(edits));
+      }
       applyEdit(question, edit);
       closeEditor();
+      history.replaceState(null, '', '#' + question.id);
       jump(question.id);
-      status.textContent += ' · 已保存 ' + question.id;
+      status.textContent += ' · Saved ' + question.id;
     } catch (error) {
-      message.textContent = error.message;
+      message.textContent = 'Could not save. Your changes are still in the editor.';
+      console.warn('Could not save practice edits', error);
     } finally {
       save.disabled = false;
       cancel.disabled = false;
